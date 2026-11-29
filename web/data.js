@@ -12,7 +12,8 @@
     CHAT: 'Chat AIRSOFT TECH CENTER',
     GUIDA: 'Guida meccanica AEG – R. Giovenzana (GR122)',
     FOGLIO: 'Fogli ROF – STRUMENTI UTILI',
-    LEGGE: 'Limite legale italiano'
+    LEGGE: 'Limite legale italiano',
+    WEB: 'Schede tecniche VFC / negozi (Evike, PTS, Redwolf)'
   };
 
   // terne: rapporto nominale → reale (GUIDA / FOGLIO)
@@ -35,6 +36,7 @@
   // piattaforme: gearbox e spingipallino di serie (mm). n = note
   D.PIATTAFORME = [
     { id: 'm4', nome: 'M4 / M16 / AR (V2)', gb: 'V2', nozzle: [21.2, 21.22], f: 'GUIDA+CHAT', n: "L'80% degli spingipallino da M4 è 21,20." },
+    { id: 'vfcvirgo', nome: 'VFC Virgo / Avalon (V2 ECS, cambio molla rapido)', gb: 'V2 VFC', nozzle: [21.15, 21.15], f: 'CHAT+WEB', n: 'Kit VFC BCM AIR Virgo: gearbox ECS con boccole a sfera da 8 mm, ingranaggi in acciaio, cambio molla rapido, centralina programmabile con doppio mosfet, camera rotativa VFC. Canna interna circa 275 mm con canna esterna da 11.5". Di serie 350–360 FPS dichiarati.' },
     { id: 'm4cymap', nome: 'M4 / Noveske Cyma Platinum (V2)', gb: 'V2', nozzle: [21.4, 21.5], f: 'CHAT', n: 'Originale 21,40–21,50; una parte interna può ostruire il condotto.' },
     { id: 'car15', nome: 'M16A1 / XM177 / CAR-15 (V2)', gb: 'V2', nozzle: [20.77, 20.77], f: 'GUIDA' },
     { id: 'mp5', nome: 'MP5 A4/A5/SD (V2)', gb: 'V2', nozzle: [20.4, 20.4], f: 'GUIDA' },
@@ -86,10 +88,10 @@
       ['cymap', 'Cyma Platinum'], ['ecwell', 'E&C / Well'], ['wekatana', 'WE Katana'], ['gg', 'G&G'], ['ics', 'ICS'], ['marui', 'Tokyo Marui'],
       ['evo', 'Evolution / Novritsch'], ['lct', 'LCT'], ['el', 'E&L'], ['altro', 'Altro']] },
     gearbox: { nome: 'Gearbox', voci: [
-      ['', 'Originale della replica'], ['ggrinf', 'G&G rinforzato'], ['ggmig', 'G&G MIG (pressofuso)'], ['retro', 'Retroarms'], ['retrovfc', 'Retroarms per VFC'],
+      ['', 'Originale della replica'], ['vfcecs', 'VFC ECS (Virgo/Avalon)'], ['ggrinf', 'G&G rinforzato'], ['ggmig', 'G&G MIG (pressofuso)'], ['retro', 'Retroarms'], ['retrovfc', 'Retroarms per VFC'],
       ['lonex', 'Lonex'], ['shs', 'SHS'], ['eon', 'Gate Eon'], ['icssplit', 'ICS split'], ['specna', 'Specna / Aether'], ['modify', 'Modify Torus'], ['altro', 'Altro']] },
     centralina: { nome: 'Centralina', voci: [
-      ['', 'Contatti meccanici'], ['etugg', 'ETU G&G di serie'], ['etucyma', 'ETU Cyma di serie'], ['titan', 'Gate Titan / Titan 2'], ['aster', 'Gate Aster / Aster 2'],
+      ['', 'Contatti meccanici'], ['virgo', 'VFC Virgo di serie'], ['etugg', 'ETU G&G di serie'], ['etucyma', 'ETU Cyma di serie'], ['titan', 'Gate Titan / Titan 2'], ['aster', 'Gate Aster / Aster 2'],
       ['perun', 'Perun (Hybrid, V2, ETU++)'], ['leviathan', 'Jefftron Leviathan'], ['t238', 'T238'], ['altra', 'Altra']] },
     motoreTipo: { nome: 'Tipo motore', voci: [['spazzole', 'A spazzole'], ['brushless', 'Brushless']] },
     pignone: { nome: 'Pignone motore', voci: [
@@ -100,7 +102,7 @@
       ['jvan', 'JVAN elicoidale'], ['gg', 'G&G'], ['bigdragon', 'Big Dragon'], ['siegetek', 'Siegetek'], ['altra', 'Altra']] },
     boccole: { nome: 'Boccole', voci: [['', 'Originali'], ['piene', 'Piene / bronzine'], ['cusc', 'Cuscinettate']] },
     gruppoAria: { nome: 'Gruppo aria', voci: [
-      ['', 'Originale'], ['nga', 'NGA'], ['fps', 'FPS'], ['dmac', 'DMAC'], ['shs', 'SHS'], ['topmax', 'Top Max'], ['lonex', 'Lonex'], ['altro', 'Altro']] },
+      ['', 'Originale'], ['nga', 'NGA'], ['fps', 'FPS'], ['dmac', 'DMAC'], ['shs', 'SHS'], ['topmax', 'Top Max (teste)'], ['lonex', 'Lonex'], ['altro', 'Altro']] },
     asta: { nome: 'Asta spingipallino', voci: [
       ['', 'Originale'], ['gate', 'Gate'], ['retrovec', 'Retroarms (vecchia)'], ['retronew', 'Retroarms (nuova)'], ['topmax', 'Top Max'], ['shs', 'SHS'],
       ['fps', 'FPS'], ['lonex', 'Lonex'], ['modify', 'Modify'], ['altra', 'Altra']] },
@@ -109,7 +111,7 @@
       ['delta', 'Delta Armory rotativa'], ['retro', 'Retroarms T-hop'], ['retropro', 'Retroarms Pro'], ['maxx', 'Maxx Model'], ['shs', 'SHS'],
       ['specna', 'Specna'], ['evo', 'Evolution / Novritsch'], ['sre', 'Tokyo Marui SRE'], ['umbrella', 'Umbrella Armory'], ['lctrot', 'LCT rotativa'], ['altra', 'Altra']] },
     gommino: { nome: 'Gommino', voci: [
-      ['', 'Originale'], ['maple', 'Maple Leaf (Macaron, Super Macaron, MR Hop)'], ['macsil', 'Maple Leaf Super Macaron silicone'], ['thor', 'Psionic Thor'],
+      ['', 'Originale'], ['maple', 'Maple Leaf (Macaron, Super Macaron, MR Hop)'], ['macsil', 'Maple Leaf Super Macaron silicone'], ['thor', 'Psionic Thor'], ['psiflat', 'Psionic flat hop (kit canna + gommino + pressore flat)'],
       ['matrixx3', 'Psionic MatrixX gen3'], ['matrix2', 'Psionic Matrix gen2'], ['4uad', '4uad / 4uantum'], ['prom', 'Prometheus'], ['begadi', 'Begadi'],
       ['guarder', 'Guarder'], ['gg', 'G&G'], ['altro', 'Altro']] },
     molla: { nome: 'Marca molla', voci: [['', 'Non indicata'], ['pirani', 'Pirani'], ['fps', 'FPS'], ['shs', 'SHS'], ['prom', 'Prometheus'], ['guarder', 'Guarder'], ['madbull', 'Madbull'], ['potency', 'Potency'], ['topmax', 'Top Max'], ['altra', 'Altra']] },
@@ -120,7 +122,23 @@
   // liv: 'no' = non va / da evitare, 'lav' = va con lavoro, 'att' = attenzione, 'ok' = confermato
   function is(v, lista) { return lista.indexOf(v) >= 0; }
   var ELICOIDALI = ['solinkel', 'solinknew', 'jvan', 'lonexel'];
+  function vfc(c) { return c.piattaforma === 'vfcvirgo' || c.corpo === 'vfc'; }
   D.REGOLE = [
+
+    // VFC Virgo / gusci VFC
+    { se: function (c) { return vfc(c) && is(c.gearbox, ['', 'vfcecs']); }, liv: 'att', f: 'CHAT+GUIDA', t: 'Gearbox VFC: punto debole davanti (zona testa cilindro e pistone), un utente ne ha rotti due in 9 anni. Arrotonda gli spigoli interni davanti (radiusing) e controlla la battuta del pistone. È considerato "molto largo" da spessorare.' },
+    { se: function (c) { return c.piattaforma === 'vfcvirgo' && c.molla_ms >= 100; }, liv: 'att', f: 'WEB+LEGGE', t: 'VFC Virgo: di serie 350–360 FPS dichiarati (circa 1,1–1,2 J con 0,20 g), sopra il limite italiano. Con il cambio molla rapido metti una molla più morbida e verifica al cronografo.' },
+    { se: function (c) { return c.piattaforma === 'vfcvirgo' && (!c.centralina || c.centralina === 'virgo'); }, liv: 'ok', f: 'WEB', t: 'Centralina Virgo di serie: programmabile (singolo, raffica, burst) con doppio mosfet.' },
+    { se: function (c) { return c.piattaforma === 'vfcvirgo' && is(c.centralina, ['titan', 'perun', 'leviathan', 'aster']); }, liv: 'att', f: 'WEB', t: 'Sostituire la centralina Virgo con una drop-in V2: compatibilità col gearbox ECS non verificata nelle fonti. Controlla prima le quote della sede contatti.' },
+    { se: function (c) { return vfc(c) && is(c.camera, ['', 'vfcrot', 'vfcold']); }, liv: 'ok', f: 'CHAT', t: 'Camera rotativa VFC originale: "funziona da Dio", nel gruppo consigliano di tenerla. Spingipallino VFC originale 21,15 mm (un utente: 0,91 J).' },
+    { se: function (c) { return vfc(c) && c.camera === 'vfcold'; }, liv: 'att', f: 'CHAT', t: 'Rotativa VFC prima versione: il pressore spinge troppo anche al minimo, a volte va lavorato.' },
+    { se: function (c) { return vfc(c) && is(c.camera, ['retro', 'retropro']); }, liv: 'no', f: 'CHAT', t: 'T-hop Retroarms su VFC: un utente passa da 0,91 J (camera VFC) a 0,5 J; un altro non riesce a farla pescare con 21,10–21,25. Meglio la camera VFC.' },
+    { se: function (c) { return vfc(c) && c.gearbox === 'retrovfc'; }, liv: 'lav', f: 'CHAT', t: 'Retroarms per VFC: va spessorato dietro; un utente con cilindro FPS ha avuto problemi col bolt catch.' },
+    { se: function (c) { return vfc(c); }, liv: 'att', f: 'CHAT', t: 'Grip motore VFC: pareri opposti sull\'angolo. Se il conico fischia, prova uno spessore sotto una delle due viti della grip. Su un 416 VFC è servita l\'asta SHS per far aprire del tutto lo spingipallino.' },
+    // Psionic flat hop
+    { se: function (c) { return c.gommino === 'psiflat'; }, liv: 'att', f: 'GUIDA+CHAT', t: 'Flat hop: gommino flat e pressore flat vanno sempre in coppia; il pressore va adattato alla finestra della canna (su M4 nessuna modifica). Sui Psionic le prime generazioni (colorate) tenevano meglio sul nozzle; la nuova gen perde il 10–15% secondo un utente.' },
+    // Top Max
+    { se: function (c) { return c.gruppoAria === 'topmax'; }, liv: 'att', f: 'CHAT', t: 'Teste Top Max: nessun problema segnalato nel gruppo. Attenzione solo all\'asta Top Max con spingipallino NGA (troppo stretta).' },
     // gusci e gearbox
     { se: function (c) { return c.gearbox === 'ggrinf' && c.corpo === 'vfc'; }, liv: 'lav', f: 'CHAT', t: 'Gearbox G&G rinforzato nei gusci VFC: entra, ma attenzione agli allineanti.' },
     { se: function (c) { return is(c.gearbox, ['ggrinf']) && c.corpo === 'specna'; }, liv: 'ok', f: 'CHAT', t: 'Gearbox G&G rinforzato nei gusci Specna (anche selettore ambidestro): compatibile. Il G2 non è verificato.' },
