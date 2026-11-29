@@ -39,6 +39,23 @@
       'Primo contatto settoriale–pistone sulla faccia piena del dente',
       'Correzione: cuscino testa cilindro, spessore dietro la testa pistone o secondo dente tolto',
       'Settoriale che non sfrega sui lati del pistone (smusso a 45° se serve)']],
+    ['traccia', 'Taglio pinna: metodo della traccia', [
+      'Spessoramento e AOE già fatti (cambiano l\'altezza del settoriale)',
+      'Settoriale già tagliato, pistone, asta e molla dell\'asta montati; molla principale tolta',
+      'Settoriale girato a mano fino a 2,5–3 denti ancora agganciati al pistone',
+      'Traccia col pennarello fine dove il perno tocca la pinna',
+      'Materiale tolto fino a 0,2–0,3 mm dalla traccia',
+      'Rifinitura a passate di circa 0,1 mm, ricontrollando ogni volta',
+      'Asta che arretra del tutto (il pallino ha tempo di salire)',
+      'Asta che non sbatte sul cilindro',
+      'Prova a gearbox chiuso col motore a bassa tensione, poi crono in singolo e raffica']],
+    ['delayer', 'Delayer', [
+      'Serve davvero? Oltre 27 bb/s o se l\'asta torna ancora tardi dopo il taglio',
+      'Mai col DSG',
+      'Faccia di lavoro speculare alla pinna (contatto pieno, non sullo spigolo)',
+      'Profilo d\'uscita scelto in base al gommino (rampa dolce o spigolo)',
+      'Provato nelle due posizioni (dritto e capovolto) girando a mano',
+      'Spigoli arrotondati, nessun gioco sul perno del settoriale']],
     ['asta', 'Corsa corta e asta', [
       'Ultimo dente del pistone che lavora in metallo',
       'Asta che si sgancia con 2,5–3 denti ancora agganciati al pistone',
@@ -103,6 +120,52 @@
     return '<svg viewBox="0 0 300 166" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="AOE corretto e sbagliato">' + pannello(6, true) + pannello(154, false) + '</svg>';
   }
 
+
+  function disegnoPinna() {
+    var s = '<svg viewBox="0 0 340 250" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="Metodo della traccia sulla pinna dell\'asta">';
+    s += '<defs><pattern id="tratteggio" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#f0705f" stroke-width="2"/></pattern></defs>';
+    // settoriale: percorso del perno
+    s += '<path d="M35 215 A85 85 0 0 1 205 215" fill="none" stroke="#E58A32" stroke-width="8" opacity="0.3"/>';
+    s += '<circle cx="120" cy="215" r="9" fill="#252C32" stroke="#E58A32" stroke-width="2"/>';
+    s += '<text x="120" y="244" fill="#8c959d" font-size="10" text-anchor="middle">settoriale (percorso del perno)</text>';
+    // asta e spingipallino
+    s += '<rect x="40" y="30" width="196" height="16" rx="4" fill="#8c959d"/>';
+    s += '<rect x="236" y="24" width="34" height="28" rx="5" fill="#252C32" stroke="#8c959d" stroke-width="2"/>';
+    s += '<text x="140" y="20" fill="#8c959d" font-size="10" text-anchor="middle">asta spingipallino</text>';
+    s += '<text x="253" y="66" fill="#8c959d" font-size="10" text-anchor="middle">spingipallino</text>';
+    // pinna, zona da togliere e traccia
+    s += '<path d="M70 46 H96 V156 Q96 166 86 166 H80 Q70 166 70 156 Z" fill="#8c959d"/>';
+    s += '<path d="M70 132 H96 V156 Q96 166 86 166 H80 Q70 166 70 156 Z" fill="url(#tratteggio)"/>';
+    s += '<line x1="58" y1="132" x2="100" y2="132" stroke="#f0705f" stroke-width="2.5" stroke-dasharray="4 3"/>';
+    // perno nella posizione di sgancio voluta
+    s += '<circle cx="102" cy="132" r="6" fill="#E58A32"/>';
+    // etichette a destra con linee di richiamo
+    function etichetta(y, righe, col, px, py) {
+      var t = '<line x1="' + px + '" y1="' + py + '" x2="212" y2="' + (y - 4) + '" stroke="' + col + '" stroke-width="1" opacity="0.7"/>';
+      righe.forEach(function (r, i) { t += '<text x="216" y="' + (y + i * 12) + '" fill="' + col + '" font-size="10.5"' + (i ? '' : ' font-weight="600"') + '>' + r + '</text>'; });
+      return t;
+    }
+    s += etichetta(84, ['traccia', 'qui finisce la pinna'], '#f0705f', 62, 130);
+    s += etichetta(122, ['perno del settoriale', 'con 2,5–3 denti', 'agganciati al pistone'], '#D5D9D9', 108, 130);
+    s += etichetta(170, ['da togliere', 'fermati a 0,2–0,3 mm', 'poi passate da 0,1'], '#f0705f', 90, 152);
+    return s + '</svg>';
+  }
+
+  function disegnoDelayer() {
+    function pezzo(x, dolce) {
+      var t = '<rect x="' + x + '" y="8" width="140" height="122" rx="12" fill="#15191D" stroke="#323a42"/>';
+      // corpo del delayer attorno al perno
+      t += '<circle cx="' + (x + 50) + '" cy="78" r="8" fill="#252C32" stroke="#8c959d" stroke-width="2"/>';
+      if (dolce) t += '<path d="M' + (x + 30) + ' 98 Q' + (x + 30) + ' 58 ' + (x + 60) + ' 50 Q' + (x + 95) + ' 44 ' + (x + 118) + ' 70 L' + (x + 70) + ' 98 Z" fill="#E58A32" opacity="0.9"/>';
+      else t += '<path d="M' + (x + 30) + ' 98 L' + (x + 30) + ' 52 L' + (x + 112) + ' 52 L' + (x + 112) + ' 74 L' + (x + 70) + ' 98 Z" fill="#E58A32" opacity="0.9"/>';
+      t += '<circle cx="' + (x + 50) + '" cy="78" r="5" fill="#15191D"/>';
+      t += '<text x="' + (x + 70) + '" y="28" fill="#D5D9D9" font-size="11" font-weight="600" text-anchor="middle">' + (dolce ? 'rampa dolce' : 'spigolo netto') + '</text>';
+      t += '<text x="' + (x + 70) + '" y="116" fill="#8c959d" font-size="10" text-anchor="middle">' + (dolce ? 'chiusura progressiva' : 'chiusura brusca') + '</text>';
+      return t;
+    }
+    return '<svg viewBox="0 0 300 138" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="Profili del delayer">' + pezzo(6, true) + pezzo(154, false) + '</svg>';
+  }
+
   // migliore combinazione di spessori (al massimo 4) che arriva più vicino al valore senza superarlo
   function combinaSpessori(serve, lista) {
     var best = null;
@@ -134,6 +197,12 @@
 
       '<section class="card"><h2>AOE: angolo d\'ingaggio</h2>' + disegnoAoe() +
       '<p class="hint">Con il pistone in battuta sulla testa cilindro, il primo dente del settoriale deve prendere il primo dente del pistone sulla faccia piena. Se colpisce di punta: cuscino più spesso sulla testa cilindro (il metodo migliore secondo la guida GR122), spessore dietro la testa pistone, oppure secondo dente del pistone tolto. Se togli denti lato aggancio, il primo contatto cambia: ricontrolla l\'AOE.</p></section>' +
+
+      '<section class="card"><h2>Taglio della pinna: metodo della traccia</h2>' + disegnoPinna() +
+      '<p class="hint">Non esiste una tabella in millimetri per dente: dipende da quanto dista il perno dal centro del settoriale e dalla forma della pinna. Con questo metodo il punto di taglio lo trovi sul tuo pezzo: la pinna deve finire dove sta il perno quando restano 2,5–3 denti agganciati al pistone. Più denti togli lato sgancio, più indietro cade la traccia (circa 11° per dente). Se tagli troppo, recuperi col delayer o con un\'asta nuova (una regolabile è comoda per le prove).</p></section>' +
+
+      '<section class="card"><h2>Delayer: forma</h2>' + disegnoDelayer() +
+      '<p class="hint">Non c\'è una forma ideale unica. Regole: faccia di lavoro speculare alla pinna; profilo d\'uscita in base al gommino (se trattiene poco il pallino meglio la rampa dolce, una chiusura brusca può spingerlo oltre la gobba; se trattiene molto una chiusura più decisa aiuta). Dritto o capovolto cambia anticipo e ritardo: prova le due posizioni girando a mano. Polimero più leggero ma si consuma; ottone e zama durano ma pesano. Oltre 27 bb/s, mai col DSG (guida GR122).</p></section>' +
 
       '<section class="card"><h2>Calcolo spessori</h2><div class="griglia">' +
       '<label>Gioco misurato sull\'asse, senza spessori (mm)<input data-g="giocoMis" type="number" inputmode="decimal" step="0.05" value="' + esc(G.giocoMis) + '"></label>' +

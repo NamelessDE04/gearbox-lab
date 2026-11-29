@@ -1,5 +1,5 @@
 /* Service worker: l'app funziona anche senza connessione. */
-var CACHE = 'gearbox-lab-v4';
+var CACHE = 'gearbox-lab-v5';
 var FILES = ['./', 'index.html', 'app.css', 'app.js', 'db.js', 'data.js', 'guida.js', 'motori.js', 'config.js', 'manifest.webmanifest',
   'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
