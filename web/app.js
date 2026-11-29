@@ -58,7 +58,7 @@
   }
 
   // ---------- schede
-  var TABS = { calcolo: vistaCalcolo, configura: vistaConfigura, misure: vistaMisure, rif: vistaRif };
+  var TABS = { calcolo: vistaCalcolo, configura: vistaConfigura, guida: function () { window.GBL_GUIDA(app); }, misure: vistaMisure, rif: vistaRif };
   var stacca = null;
   function vai(t) {
     if (stacca) { try { stacca(); } catch (e) {} stacca = null; }

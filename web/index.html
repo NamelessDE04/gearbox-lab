@@ -26,12 +26,13 @@
 <nav class="tabs" id="tabs" role="tablist">
   <button type="button" data-tab="calcolo" class="on">Calcolo</button>
   <button type="button" data-tab="configura">Configura</button>
+  <button type="button" data-tab="guida">Guida</button>
   <button type="button" data-tab="misure">Misure</button>
-  <button type="button" data-tab="rif">Riferimenti</button>
+  <button type="button" data-tab="rif">Tabelle</button>
 </nav>
 
 <main id="app"></main>
-<p class="versione">Gearbox Lab v0.3 · stime indicative, da verificare col calibro e col cronografo</p>
+<p class="versione">Gearbox Lab v0.4 · stime indicative, da verificare col calibro e col cronografo</p>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -40,6 +41,7 @@
 <script src="data.js"></script>
 <script src="motori.js"></script>
 <script src="db.js"></script>
+<script src="guida.js"></script>
 <script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
