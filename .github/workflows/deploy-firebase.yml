@@ -38,12 +38,13 @@ jobs:
             rc=$?
             cat out.txt
             if [ $rc -ne 0 ]; then
-              grep -v -e '^\s*$' -e 'npm warn' out.txt | tail -n 12 | sed -e 's/%/%25/g' | while IFS= read -r l; do echo "::error::[$1] $l"; done
+              [ "$1" = hosting ] && grep -v -e '^\s*$' -e 'npm warn' out.txt | tail -n 12 | sed -e 's/%/%25/g' | while IFS= read -r l; do echo "::error::[$1] $l"; done
             fi
             return $rc
           }
           set +e
           deploy hosting; r1=$?
-          deploy firestore:rules; r2=$?
+          # regole del database: se la chiave non ha il permesso, vanno incollate a mano nella console (Firestore → Regole)
+          if ! deploy firestore:rules; then echo "::warning::Regole del database non pubblicate (permesso mancante): copiale a mano da firestore.rules"; fi
           rm -f "$RUNNER_TEMP/sa.json"
-          [ $r1 -eq 0 ] && [ $r2 -eq 0 ]
+          [ $r1 -eq 0 ]
